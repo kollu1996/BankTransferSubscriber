@@ -2,22 +2,29 @@ spring:
   application:
     name: transfer
   datasource:
-    url: jdbc:mysql://localhost:3306/paycart
+    url:  jdbc:mysql:///paycart?cloudSqlInstance=banking-project-491712:us-central1:bank-transfers&socketFactory=com.google.cloud.sql.mysql.SocketFactory
     username: kollu
-    password: qlnKLO@1996
+    password: qlnKLO_1962
     driver-class: com.mysql.cj.jdbc.Driver
   cloud:
     gcp:
+      sql:
+        instance-connection-name: banking-project-491712:us-central1:bank-transfers
+        database-name: paycart
       project-id: banking-project-491712
+  jpa:
+    hibernate:
+          ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
 
 app:
   pubsub:
     topic: transactions-topic
     subscription: transactions-sub
 
-  jpa:
-    hibernate:
-      ddl-auto: update
 
 
 server:

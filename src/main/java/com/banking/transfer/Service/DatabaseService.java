@@ -6,6 +6,7 @@ import com.banking.transfer.Entity.TransactionEntity;
 import com.banking.transfer.Entity.TransactionType;
 import com.banking.transfer.Repository.TransactionRepo;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +14,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 @Service
+@Slf4j
 public class DatabaseService {
 
     private final TransactionRepo transactionRepo;
@@ -39,9 +41,9 @@ public class DatabaseService {
             }
         }
         catch (Exception ex){
-            System.out.println("Exception in withdrawing money: "+ex.getMessage());
+            log.info("Exception in withdrawing money: "+ex.getMessage());
         }
-        System.out.println("Successful in withdrawing money");
+        log.info("Successful in withdrawing money");
     }
 
 
@@ -52,9 +54,9 @@ public class DatabaseService {
             transactionRepo.save(entity);
         }
         catch (Exception ex){
-            System.out.println("Exception in depositing money: "+ex.getMessage());
+            log.info("Exception in depositing money: "+ex.getMessage());
         }
-        System.out.println("Successful in depositing money");
+       log.info("Successful in depositing money");
     }
 
     @Transactional
@@ -62,10 +64,10 @@ public class DatabaseService {
         try {
             TransactionEntity entity = transactionRepo.findByAccountNumber(accountNumber)
                     .orElseThrow(() -> new RuntimeException("Cannot find account: " + accountNumber));
-
+            entity.setType(TransactionType.VIEWACCOUNT);
             return transactionMapper.entityToTransaction(entity);
         } catch (Exception ex) {
-            System.out.println("Exception while viewing account: " + ex.getMessage());
+            log.info("Exception while viewing account: " + ex.getMessage());
             throw ex;
         }
     }

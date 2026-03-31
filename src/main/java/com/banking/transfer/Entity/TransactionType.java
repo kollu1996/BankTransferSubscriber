@@ -2,5 +2,6 @@ package com.banking.transfer.Entity;
 
 public enum TransactionType {
     WITHDRAW,
-    DEPOSIT
+    DEPOSIT,
+    VIEWACCOUNT
 }

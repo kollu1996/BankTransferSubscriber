@@ -50,11 +50,13 @@ public class TransactionService {
             try {
                 String payload = message.getPubsubMessage().getData().toStringUtf8();
                 Transaction tx = objectMapper.readValue(payload, Transaction.class);
-                System.out.println("In consumer the transaction is: "+ tx);
+                log.info("In consumer the transaction is: "+ tx);
+
                 if(TransactionType.WITHDRAW.equals(tx.type())) databaseService.withDrawMoney(tx);
                 else if (TransactionType.DEPOSIT.equals(tx.type())) databaseService.depositMoney(tx);
                 message.ack();
             } catch (Exception e) {
+                log.info("Error in processing subscribed template: "+ e.getMessage());
                 message.nack();
             }
         });
